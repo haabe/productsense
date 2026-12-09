@@ -12,6 +12,9 @@ claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet
 claude plugin eval productsense --scaffold --allow-tools Write Edit --judge-model sonnet
 ```
 
+In GitHub Actions, start the `evals` workflow by hand (it needs the `ANTHROPIC_API_KEY` secret);
+it never runs on push, because each run costs money.
+
 Each case scaffolds its own temporary repo with its own `.productsense/` store, so the
 `store_path` setting does not affect the results.
 

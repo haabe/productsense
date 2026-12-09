@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Shared copies are current
+        run: python3 tools/sync_shared.py --check
+      - name: Unit tests
+        run: python3 -m unittest discover tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Plugin validates (strict)
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate --strict .

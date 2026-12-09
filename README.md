@@ -71,5 +71,15 @@ evals/            # six starter cases and results so far; see evals/README.md
 
 Edit files in `shared/`, never the copies, then run `python3 tools/sync_shared.py`.
 
+Checks run in three places:
+
+- **Before each commit**, once you run `git config core.hooksPath tools/hooks` in your clone: the
+  sync check and the unit tests (`tools/hooks/pre-commit`).
+- **On every push and pull request** (`.github/workflows/ci.yml`): the same two, plus
+  `claude plugin validate --strict`.
+- **By hand** (`.github/workflows/evals.yml`, Actions tab, Run workflow): the model-graded evals,
+  all six or one case. They cost money, so they never run on push. Needs the repository secret
+  `ANTHROPIC_API_KEY`; results are uploaded as the `eval-results` artifact.
+
 Scripts need Python 3. The review scripts also need PyYAML; `jsonschema` is used for full brief
 validation when installed.

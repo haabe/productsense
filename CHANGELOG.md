@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- CI: `.github/workflows/ci.yml` runs the sync check, the unit tests and strict plugin validation on
+  every push and pull request. `.github/workflows/evals.yml` runs the model-graded evals when started
+  by hand. `tools/hooks/pre-commit` runs the sync check and unit tests before each commit.
+
 ## 0.1.3 (9 Dec 2026)
 
 - `sense`: when a solution-shaped hunch is reframed, the reply says so in one fixed line and says
