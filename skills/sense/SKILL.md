@@ -46,7 +46,8 @@ keeping its id and noting the move in both stores' records.
 - **Source**: one value from `sources` in `assets/tags.yml` (or the repo store's own `tags.yml`).
 - **Shape**: `problem`, `solution` or `trend`. A solution-shaped tingle ("an app that...") is turned
   back into the problem and the people who have it. Keep the original wording in `private/`, and put
-  the problem in the summary.
+  the problem in the summary. `shape` records how the hunch arrived, so a reframed solution keeps
+  `shape: solution`; never change it to `problem` after reframing.
 - **Tags**: domains and roles. Reuse existing vocabulary entries; add a new one only when nothing
   fits, and add it to the vocabulary file.
 
