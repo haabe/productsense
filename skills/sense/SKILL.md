@@ -28,7 +28,9 @@ and record nothing.
   `references/privacy.md` and generalise the summary if needed.
 - Confirm in one line: "Logged t-0007: <summary>." Do not praise the idea or evaluate it yet.
 
-If the person only wanted it logged ("just note it"), stop here.
+Then go on to locate and triage. Stop here only when the person says not to evaluate it yet
+("just note it", "only log it", "don't analyse it", "for later"). A plain "log this idea" or
+"note this" gets the triage.
 
 ### Capture inbox
 
@@ -47,7 +49,9 @@ keeping its id and noting the move in both stores' records.
 - **Shape**: `problem`, `solution` or `trend`. A solution-shaped tingle ("an app that...") is turned
   back into the problem and the people who have it. Keep the original wording in `private/`, and put
   the problem in the summary. `shape` records how the hunch arrived, so a reframed solution keeps
-  `shape: solution`; never change it to `problem` after reframing.
+  `shape: solution`; never change it to `problem` after reframing. When you reframe, add one line
+  to the reply: "It came in as a solution, so I logged the problem behind it; your exact words are
+  kept in `private/tingles/<id>.md`."
 - **Tags**: domains and roles. Reuse existing vocabulary entries; add a new one only when nothing
   fits, and add it to the vocabulary file.
 

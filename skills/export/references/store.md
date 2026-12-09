@@ -39,7 +39,9 @@ If the resolved store does not exist, create it with this layout and tell the pe
 
 When a repo store is created, also register it in the personal store's `stores.yml`
 (`stores: [{path: <repo root>, added: <date>}]`) so `review` can read across stores. Create the
-personal store first if needed.
+personal store first if needed. If that write fails (a sandbox or permissions), carry on with the
+repo store and mention it in at most one line at the end of the reply; `review` then reads only the
+current repo's store until it is registered.
 
 ## Ids
 

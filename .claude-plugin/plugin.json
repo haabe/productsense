@@ -1,7 +1,7 @@
 {
   "name": "productsense",
   "displayName": "Productsense",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Senses product opportunities before discovery starts: capture hunches in seconds, triage them, read them through 13 lenses with an open assumption ledger, run cheap probes, and export a neutral brief to any discovery tool.",
   "author": {
     "name": "Håvard Bartnes",
