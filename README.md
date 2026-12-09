@@ -8,7 +8,8 @@ neutral brief to whatever you use for discovery.
 It never generates ideas for you, never gives a numeric score, and never treats your own experience
 as outside evidence.
 
-Version 0.1.0 (Core tier). Design and rationale: the Productsense design doc (draft 2).
+Version 0.1.3 (Core tier). Changes are listed in [CHANGELOG.md](CHANGELOG.md). Design and rationale:
+the Productsense design doc.
 
 ## Install (Claude Code)
 
@@ -65,7 +66,7 @@ the host lists `mycelium:import`.
 shared/           # single source for references and assets used by several skills
 tools/sync_shared.py   # copies shared/ into each skill; --check fails if a copy is stale
 tests/            # python3 -m unittest discover tests
-evals/            # claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet
+evals/            # six starter cases and results so far; see evals/README.md
 ```
 
 Edit files in `shared/`, never the copies, then run `python3 tools/sync_shared.py`.

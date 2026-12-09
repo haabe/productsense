@@ -4,7 +4,7 @@ description: Weekly review of Productsense hunches across all stores. Applies du
 compatibility: The cluster and calibration scripts need Python 3 with PyYAML; without them the agent does the same steps by reading the files.
 metadata:
   plugin: productsense
-  version: "0.1.0"
+  version: "0.1.3"
 ---
 
 # Review: close the loop

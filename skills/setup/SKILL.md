@@ -3,7 +3,7 @@ name: setup
 description: Sets up Productsense for a person or a team - where records are stored, a capture inbox for hunches noted away from the computer, means and affordable loss (including the cheap-probe threshold), allowed scan sources, the tag vocabulary, retention of raw notes, redaction, and a plain statement that reads go to the model provider. Use when the person runs /productsense:setup, uses Productsense for the first time, or asks to change any of these settings.
 metadata:
   plugin: productsense
-  version: "0.1.0"
+  version: "0.1.3"
 ---
 
 # Setup

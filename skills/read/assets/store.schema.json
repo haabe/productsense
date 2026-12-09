@@ -26,7 +26,7 @@
         "author": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1 },
         "source": { "type": "string" },
-        "shape": { "enum": ["problem", "solution", "trend"] },
+        "shape": { "enum": ["problem", "solution", "trend"], "description": "How the hunch arrived. A reframed solution keeps solution; the summary carries the problem." },
         "tags": {
           "type": "object",
           "properties": {

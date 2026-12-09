@@ -4,7 +4,7 @@ description: Exports a read Productsense hunch as a neutral brief (brief.md, bri
 compatibility: Validation uses Python 3; jsonschema is used when installed.
 metadata:
   plugin: productsense
-  version: "0.1.0"
+  version: "0.1.3"
 ---
 
 # Export: one neutral brief, many adapters

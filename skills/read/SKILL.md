@@ -3,7 +3,7 @@ name: read
 description: Reads a captured product hunch (a tingle such as t-0007) through Productsense's lenses, writes an open assumption ledger, names the riskiest testable assumption and ends in one reflex (drop, park, probe or export). Use when the person runs /productsense:read, asks to read, assess, think through or pressure-test a logged hunch, or after sense triage says read. Quick read by default; full read with a skeptic pass before an export or a costly probe.
 metadata:
   plugin: productsense
-  version: "0.1.0"
+  version: "0.1.3"
 ---
 
 # Read: lenses, ledger, one reflex

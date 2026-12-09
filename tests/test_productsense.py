@@ -146,6 +146,15 @@ class SkillFrontmatter(unittest.TestCase):
             self.assertLessEqual(len(front["description"]), 1024)
             self.assertLess(len(text.splitlines()), 500, skill_md)
 
+    def test_versions_match_plugin(self):
+        import yaml
+        plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"Version {plugin['version']}", readme)
+        for skill_md in (ROOT / "skills").glob("*/SKILL.md"):
+            front = yaml.safe_load(skill_md.read_text(encoding="utf-8").split("---")[1])
+            self.assertEqual(str(front["metadata"]["version"]), plugin["version"], skill_md)
+
 
 if __name__ == "__main__":
     unittest.main()
