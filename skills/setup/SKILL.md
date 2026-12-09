@@ -39,10 +39,19 @@ file, or none. Write it to `sources.yml` as `capture_inbox:`. `/productsense:sen
 
 ## 4. Means
 
-Write `means.yml` (copy the template in `assets/means.yml`): who they are, what they know, whom they
-know, where they live in the future, and **affordable loss** in hours, money and reputation. Ask for
-the **cheap-probe threshold**: the largest probe (hours and money) they would run without a full read
-first.
+Write `means.yml` (copy the template in `assets/means.yml`). Ask every one of these; skip none:
+
+1. `who_i_am`: a line or two on role, strengths and what they care about.
+2. `what_i_know`: domains they know well.
+3. `whom_i_know`: groups they can reach, as roles, never names.
+4. `where_i_live_in_the_future`: where they already see what most people don't yet (Paul Graham).
+5. **Affordable loss**: hours and money a month, and what reputation they would not risk.
+6. **Cheap-probe threshold**: the largest probe (hours and money) they would run without a full read first.
+
+Items 1 to 4 are the person's own words: ask them as open text (a text question, or plain words),
+never as a choice list. If an answer comes back empty, or as a choice such as "write my own" with no
+text, ask again in plain words before writing the file. Leave a field empty only when the person says
+to skip it, and say which fields are empty in the setup summary.
 
 ## 5. Sources for scans
 
