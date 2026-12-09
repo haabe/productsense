@@ -3,9 +3,19 @@
 A starter suite for `claude plugin eval`. Most cases seed a temporary git repo, so they need
 `--scaffold`:
 
+Run it from a clone of this repo (the `.` is the plugin folder), or from anywhere against the
+installed plugin by name:
+
 ```bash
+git clone https://github.com/haabe/productsense && cd productsense
 claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet
+
+# or, with Productsense installed, from any folder (results land in ./evals/results/ there)
+claude plugin eval productsense --scaffold --allow-tools Write Edit --judge-model sonnet
 ```
+
+Each case scaffolds its own temporary repo with its own `.productsense/` store, so the
+`store_path` setting does not affect the results.
 
 Pin the judge to a different model from the one under test (test-plan step 1). No case needs Bash,
 so no OS sandbox is required. The skills read `.git/config` for the author name when Bash is not
