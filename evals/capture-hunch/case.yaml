@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: capture-hunch
+description: A plain hunch is captured, recorded in the repo store, and triaged without praise or scores.
+tags: [sense, core]
+context:
+  scaffold_script: scaffold.sh

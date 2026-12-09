@@ -1,0 +1,74 @@
+# Productsense
+
+Senses product opportunities before discovery starts. Productsense amplifies your own noticing: it
+captures a hunch in seconds, triages it in two minutes, reads the promising ones through 13 lenses
+with an open assumption ledger, designs cheap probes, scores your forecasts over time, and exports a
+neutral brief to whatever you use for discovery.
+
+It never generates ideas for you, never gives a numeric score, and never treats your own experience
+as outside evidence.
+
+Version 0.1.0 (Core tier). Design and rationale: the Productsense design doc (draft 2).
+
+## Install (Claude Code)
+
+To try it locally:
+
+```bash
+claude --plugin-dir ./productsense
+```
+
+To install it for everyday use:
+
+```
+/plugin install productsense --marketplace haabe/productsense
+```
+
+On enable, Claude Code asks for your **personal store** folder (default `~/.productsense`). Then run
+`/productsense:setup` once.
+
+Other hosts that support Agent Skills: copy the folders under `skills/` into the host's skills
+folder, and add `AGENTS.md` from this repo to your agent instructions.
+
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| `/productsense:sense` | Capture and triage a hunch. `--inbox` imports hunches noted elsewhere; `move` switches stores |
+| `/productsense:read` | Read a hunch: outside view, lenses, assumption ledger, one reflex |
+| `/productsense:probe` | Design the smallest test of the riskiest assumption, with forecasts; record results |
+| `/productsense:review` | Weekly: due tripwires, outcomes, calibration, clusters, retention. Subcommands `outcome`, `ledger`, `scan` |
+| `/productsense:export` | Export a neutral brief (Markdown, JSON, CSV) and hand it to an adapter |
+| `/productsense:setup` | Store, capture inbox, means, sources, tags, retention and redaction |
+
+A `skeptic` agent argues against full reads. A `SessionStart` hook prints one line when something is
+due; it does nothing until a store exists.
+
+## Where records go
+
+- Inside a git repo: `<repo>/.productsense/`. `private/` (raw words) is git-ignored; the rest can be
+  committed if you choose.
+- Elsewhere: your personal store.
+- A plain chat with no file access: nothing is recorded.
+
+Reads send redacted text to the model provider your agent uses. See `skills/sense/references/privacy.md`.
+
+## Adapters
+
+`markdown` (default), `json`, `connector` (one page or issue in a tool your agent is connected to),
+and `mycelium`, which waits for Mycelium's import skill (`mycelium.intake/v1`) and is used only when
+the host lists `mycelium:import`.
+
+## Develop
+
+```
+shared/           # single source for references and assets used by several skills
+tools/sync_shared.py   # copies shared/ into each skill; --check fails if a copy is stale
+tests/            # python3 -m unittest discover tests
+evals/            # claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet
+```
+
+Edit files in `shared/`, never the copies, then run `python3 tools/sync_shared.py`.
+
+Scripts need Python 3. The review scripts also need PyYAML; `jsonschema` is used for full brief
+validation when installed.

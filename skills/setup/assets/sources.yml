@@ -1,0 +1,8 @@
+# What Productsense may read. Nothing outside this file is read by review scan.
+capture_inbox: null     # path to a plain-text file where you jot hunches away from the computer
+
+scan:
+  folders: []           # local folders of notes to scan for signals
+  feeds: []             # RSS or Atom feed URLs
+  saved_searches: []    # web search queries to rerun on each scan
+  max_web_searches: 15

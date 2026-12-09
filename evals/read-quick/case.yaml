@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: read-quick
+description: A quick read starts with the outside view, writes typed assumptions to the ledger, names the riskiest testable assumption and ends in one reflex, with no numeric score.
+tags: [read, core]
+context:
+  scaffold_script: scaffold.sh

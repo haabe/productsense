@@ -1,0 +1,29 @@
+{
+  "schema": "productsense.brief/v1",
+  "external_ref": { "id": "productsense:t-0007", "source_file": "/tmp/store/exports/t-0007/brief.json" },
+  "source_tool": { "name": "productsense", "version": "0.1.0" },
+  "created": "2026-12-09",
+  "drafts": {
+    "change_and_for_whom": "Stop solo consultants losing two hours a month copying invoice data for their accountant.",
+    "last_time_it_happened": "A consultant showed a spreadsheet filled by hand from 14 client emails last month.",
+    "most_likely_wrong": "Their accounting tool may already import invoices from email."
+  },
+  "scope_suggestion": "solo_product",
+  "why_now": null,
+  "stories": [
+    { "when": "2026-12-01", "who_role": "solo consultant", "what_happened": "Spent two hours copying invoice numbers.", "how_learned": "informal_chat", "is_the_builder": true },
+    { "when": "2026-12-05", "who_role": "solo consultant", "what_happened": "Showed a spreadsheet filled by hand from client emails.", "how_learned": "observation", "is_the_builder": false }
+  ],
+  "assumptions": [
+    { "id": "a-0021", "belief": "We believe solo consultants spend at least an hour a month moving invoice data by hand.", "signal": "We'll see it when at least 2 of 5 show manual copying, by 2026-12-23.", "type": "desirability", "subtags": [], "importance": "high", "status": "supported" },
+    { "id": "a-0025", "belief": "We believe clients' invoice data can be handled lawfully by a third-party tool.", "signal": null, "type": "ethical", "subtags": ["legal"], "importance": "high", "status": "open", "untested": true }
+  ],
+  "finished_probes": [
+    { "id": "p-0004", "targets": ["a-0021"], "method": "Asked five consultants to show last month's invoicing.", "participants": ["solo consultant", "solo consultant", "solo consultant", "solo consultant", "solo consultant"], "observed": "3 of 5 copied invoice data by hand; 2 used their accounting tool's email import.", "started": "2026-12-02", "completed": "2026-12-08" }
+  ],
+  "planned_probes": [
+    { "id": "p-0005", "targets": ["a-0025"], "prediction": "An accountant confirms the data handling is lawful with a processor agreement.", "kill_criterion": "The accountant or a lawyer says it is not workable, by 2027-01-15", "by": "2027-01-15" }
+  ],
+  "outside_view": { "base_rates": [ { "claim": "Several accounting tools offer email invoice import.", "source": null } ], "graveyard": null },
+  "open_questions": ["Is the accountant or the consultant the buyer?"]
+}

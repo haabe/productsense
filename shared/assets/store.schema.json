@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haabe/productsense/schemas/store.schema.json",
+  "title": "Productsense store files",
+  "description": "Shapes of tingles.yml, ledger.yml, probes.yml and calibration.yml. Each file is a YAML mapping with one list key.",
+  "type": "object",
+  "properties": {
+    "tingles": { "type": "array", "items": { "$ref": "#/$defs/tingle" } },
+    "assumptions": { "type": "array", "items": { "$ref": "#/$defs/assumption" } },
+    "probes": { "type": "array", "items": { "$ref": "#/$defs/probe" } },
+    "forecasts": { "type": "array", "items": { "$ref": "#/$defs/forecast" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "nullable_date": { "oneOf": [ { "$ref": "#/$defs/date" }, { "type": "null" } ] },
+    "tingle_id": { "type": "string", "pattern": "^t-[0-9]{4,}$" },
+    "assumption_id": { "type": "string", "pattern": "^a-[0-9]{4,}$" },
+    "probe_id": { "type": "string", "pattern": "^p-[0-9]{4,}$" },
+    "tingle": {
+      "type": "object",
+      "required": ["id", "created", "author", "summary", "source", "shape", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/tingle_id" },
+        "created": { "$ref": "#/$defs/date" },
+        "author": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "source": { "type": "string" },
+        "shape": { "enum": ["problem", "solution", "trend"] },
+        "tags": {
+          "type": "object",
+          "properties": {
+            "domains": { "type": "array", "items": { "type": "string" } },
+            "roles": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "cluster": { "oneOf": [ { "type": "string", "pattern": "^c-[0-9]{3,}$" }, { "type": "null" } ] },
+        "status": { "enum": ["raw", "triaged", "read", "parked", "probing", "exported", "dropped"] },
+        "due": { "$ref": "#/$defs/nullable_date" },
+        "tripwire": { "type": ["string", "null"] },
+        "reason": { "type": ["string", "null"] },
+        "chat_only": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "assumption": {
+      "type": "object",
+      "required": ["id", "tingle", "belief", "type", "importance", "evidence", "origin", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/assumption_id" },
+        "tingle": { "$ref": "#/$defs/tingle_id" },
+        "belief": { "type": "string", "minLength": 1 },
+        "signal": { "type": ["string", "null"] },
+        "type": { "enum": ["desirability", "usability", "feasibility", "viability", "ethical"] },
+        "subtags": { "type": "array", "items": { "enum": ["legal", "timing", "founder-fit"] } },
+        "importance": { "enum": ["high", "medium", "low"] },
+        "evidence": { "enum": ["none", "said", "seen", "paid", "built-with"] },
+        "evidence_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "level", "what"],
+            "properties": {
+              "date": { "$ref": "#/$defs/date" },
+              "level": { "enum": ["none", "said", "seen", "paid", "built-with"] },
+              "what": { "type": "string" },
+              "who_role": { "type": ["string", "null"] },
+              "how_learned": { "enum": ["informal_chat", "structured_interview", "observation", "payment", null] },
+              "is_the_builder": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "origin": { "enum": ["person", "agent", "skeptic"] },
+        "status": { "enum": ["open", "testing", "supported", "refuted", "retired"] },
+        "probe": { "oneOf": [ { "$ref": "#/$defs/probe_id" }, { "type": "null" } ] },
+        "expires": { "$ref": "#/$defs/nullable_date" }
+      },
+      "additionalProperties": false
+    },
+    "probe": {
+      "type": "object",
+      "required": ["id", "tingle", "targets", "method", "kill_criterion", "started", "due"],
+      "properties": {
+        "id": { "$ref": "#/$defs/probe_id" },
+        "tingle": { "$ref": "#/$defs/tingle_id" },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/assumption_id" }, "minItems": 1 },
+        "method": { "type": "string" },
+        "consent_given": { "type": ["boolean", "null"] },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "kill_criterion": { "type": "string" },
+        "budget": {
+          "type": "object",
+          "properties": { "hours": { "type": "number", "minimum": 0 }, "money": { "type": "number", "minimum": 0 } },
+          "additionalProperties": false
+        },
+        "started": { "$ref": "#/$defs/date" },
+        "due": { "$ref": "#/$defs/date" },
+        "observed": { "type": ["string", "null"] },
+        "completed": { "$ref": "#/$defs/nullable_date" }
+      },
+      "additionalProperties": false
+    },
+    "forecast": {
+      "type": "object",
+      "required": ["id", "tingle", "author", "event", "by", "p_person"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^f-[0-9]{4,}$" },
+        "tingle": { "$ref": "#/$defs/tingle_id" },
+        "probe": { "oneOf": [ { "$ref": "#/$defs/probe_id" }, { "type": "null" } ] },
+        "author": { "type": "string", "minLength": 1 },
+        "event": { "type": "string", "minLength": 1 },
+        "by": { "$ref": "#/$defs/date" },
+        "p_person": { "type": "number", "minimum": 0, "maximum": 1 },
+        "p_agent": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "outcome": { "type": ["boolean", "null"] },
+        "resolved": { "$ref": "#/$defs/nullable_date" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

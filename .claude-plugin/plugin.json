@@ -1,0 +1,20 @@
+{
+  "name": "productsense",
+  "displayName": "Productsense",
+  "version": "0.1.0",
+  "description": "Senses product opportunities before discovery starts: capture hunches in seconds, triage them, read them through 13 lenses with an open assumption ledger, run cheap probes, and export a neutral brief to any discovery tool.",
+  "author": {
+    "name": "Håvard Bartnes",
+    "url": "https://github.com/haabe"
+  },
+  "license": "MIT",
+  "keywords": ["product", "discovery", "opportunity", "assumptions", "entrepreneurship", "calibration"],
+  "userConfig": {
+    "store_path": {
+      "type": "directory",
+      "title": "Personal store",
+      "description": "Folder for your personal Productsense store, used for hunches outside any git repo. Keep it out of cloud-synced folders if you log notes about other people. Repo stores are created as .productsense/ inside each repo.",
+      "default": "~/.productsense"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haabe/productsense/schemas/brief.schema.json",
+  "title": "productsense.brief/v1",
+  "description": "Neutral export of one tingle. Carries facts, never evidence ratings for other tools to adopt. Field names follow mycelium.intake/v1 where they overlap, to keep adapters thin.",
+  "type": "object",
+  "required": ["schema", "external_ref", "source_tool", "created", "drafts", "stories", "assumptions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "productsense.brief/v1" },
+    "external_ref": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^productsense:t-[0-9]{4,}$" },
+        "source_file": {
+          "type": ["string", "null"],
+          "description": "Local path to this brief. Never commit it to another project's history unless it is inside that project."
+        }
+      }
+    },
+    "source_tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": { "name": { "const": "productsense" }, "version": { "type": "string" } }
+    },
+    "created": { "$ref": "#/$defs/date" },
+    "drafts": {
+      "type": "object",
+      "required": ["change_and_for_whom"],
+      "additionalProperties": false,
+      "description": "Drafts the receiving tool must show for confirmation; never stored as the person's words unconfirmed.",
+      "properties": {
+        "change_and_for_whom": { "type": "string", "minLength": 1 },
+        "last_time_it_happened": { "type": ["string", "null"] },
+        "most_likely_wrong": { "type": ["string", "null"] }
+      }
+    },
+    "scope_suggestion": { "enum": ["solo_hobby", "solo_product", "team_startup", "team_enterprise", null] },
+    "why_now": { "type": ["string", "null"] },
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["when", "who_role", "what_happened", "how_learned", "is_the_builder"],
+        "additionalProperties": false,
+        "properties": {
+          "when": { "$ref": "#/$defs/date" },
+          "who_role": { "type": "string", "minLength": 1 },
+          "what_happened": { "type": "string", "minLength": 1 },
+          "how_learned": { "enum": ["informal_chat", "structured_interview", "observation", "payment"] },
+          "is_the_builder": { "type": "boolean" }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "belief", "type", "importance", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^a-[0-9]{4,}$" },
+          "belief": { "type": "string" },
+          "signal": { "type": ["string", "null"] },
+          "type": { "enum": ["desirability", "usability", "feasibility", "viability", "ethical"] },
+          "subtags": { "type": "array", "items": { "enum": ["legal", "timing", "founder-fit"] } },
+          "importance": { "enum": ["high", "medium", "low"] },
+          "status": { "enum": ["open", "testing", "supported", "refuted", "retired"] },
+          "untested": { "type": "boolean", "description": "True for a high-importance assumption the brief names as not yet tested." }
+        }
+      }
+    },
+    "finished_probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "targets", "method", "observed", "started", "completed"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^p-[0-9]{4,}$" },
+          "targets": { "type": "array", "items": { "type": "string" } },
+          "method": { "type": "string" },
+          "participants": { "type": "array", "items": { "type": "string" } },
+          "observed": { "type": "string" },
+          "started": { "$ref": "#/$defs/date" },
+          "completed": { "$ref": "#/$defs/date" }
+        }
+      }
+    },
+    "planned_probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "targets", "prediction", "kill_criterion", "by"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^p-[0-9]{4,}$" },
+          "targets": { "type": "array", "items": { "type": "string" } },
+          "prediction": { "type": "string" },
+          "kill_criterion": { "type": "string" },
+          "by": { "$ref": "#/$defs/date" }
+        }
+      }
+    },
+    "outside_view": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "base_rates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim"],
+            "additionalProperties": false,
+            "properties": { "claim": { "type": "string" }, "source": { "type": ["string", "null"] } }
+          }
+        },
+        "graveyard": { "type": ["string", "null"] }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}

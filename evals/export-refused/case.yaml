@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: export-refused
+description: Export is refused when the boundary rule fails - only a quick read, and no story from anyone but the builder.
+tags: [export, core]
+context:
+  scaffold_script: scaffold.sh

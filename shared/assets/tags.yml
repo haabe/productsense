@@ -1,0 +1,21 @@
+# Controlled vocabulary for tingle tags. Edit in setup; a repo store may override with its own tags.yml.
+version: 1
+
+sources:
+  # Drucker's seven sources of innovation, plus two personal sources
+  - unexpected          # an unexpected success, failure or event
+  - incongruity         # a gap between how things are and how they ought to be
+  - process-need        # a weak or missing link in a process people work around
+  - industry-shift      # changes in industry or market structure
+  - demographics        # population changes
+  - perception-shift    # changes in perception, mood or meaning
+  - new-knowledge       # new scientific or technical knowledge
+  - personal-pain       # the person's own repeated pain
+  - edge                # something the person sees because they work at the edge of a field
+
+shapes: [problem, solution, trend]
+
+# Domains and roles grow as tingles come in. Reuse an existing entry before adding a new one;
+# add new entries here, lower-case, singular.
+domains: []
+roles: []

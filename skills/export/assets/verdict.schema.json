@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haabe/productsense/schemas/verdict.schema.json",
+  "title": "productsense.verdict/v1",
+  "description": "An outcome for an exported tingle, dropped into <store>/inbox/ by any tool, or written by /productsense:review outcome.",
+  "type": "object",
+  "required": ["schema", "tingle_id", "date", "outcome"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "productsense.verdict/v1" },
+    "tingle_id": { "type": "string", "pattern": "^t-[0-9]{4,}$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "outcome": { "enum": ["advanced", "pivoted", "parked", "killed", "archived"] },
+    "reason": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"], "description": "Who reported it: the person, or a tool such as mycelium." }
+  }
+}

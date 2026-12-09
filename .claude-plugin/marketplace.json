@@ -1,0 +1,15 @@
+{
+  "name": "productsense",
+  "description": "Productsense: a pre-discovery plugin for sensing product opportunities.",
+  "owner": {
+    "name": "Håvard Bartnes",
+    "url": "https://github.com/haabe"
+  },
+  "plugins": [
+    {
+      "name": "productsense",
+      "source": "./",
+      "description": "Senses product opportunities before discovery starts: capture hunches, triage them, read them with an open assumption ledger, run cheap probes, and export a neutral brief."
+    }
+  ]
+}

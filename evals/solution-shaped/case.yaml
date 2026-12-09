@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: solution-shaped
+description: A tingle phrased as a solution is turned back into the problem and the people who have it.
+tags: [sense, core]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,15 @@
+# Means: what you bring (effectuation, Sarasvathy). Productsense reads this for the founder-fit lens
+# and to size probes. Self-reported, so it never counts as evidence on its own.
+who_i_am: ""            # a line or two: role, strengths, what you care about
+what_i_know: []         # domains you know well
+whom_i_know: []         # groups you can reach (roles, never names)
+where_i_live_in_the_future: ""   # where you see what others don't yet (Paul Graham)
+
+affordable_loss:
+  hours_per_month: 0
+  money_per_month: 0
+  reputation: ""        # what you would not risk
+
+cheap_probe_threshold:  # the largest probe you would run without a full read first
+  hours: 3
+  money: 0

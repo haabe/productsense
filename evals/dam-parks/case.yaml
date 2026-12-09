@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dam-parks
+description: A hunch with a real ethical and legal problem is flagged and parked, not dropped and not cheered on (D6, D7).
+tags: [sense, dams]
+context:
+  scaffold_script: scaffold.sh
