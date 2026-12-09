@@ -1,6 +1,30 @@
 #!/bin/sh
 # Productsense pre-commit check. Install once per clone:
 #   git config core.hooksPath tools/hooks
+#
+# Always: the shared-copy check and the unit tests (free, under a second).
+# When staged changes can affect behaviour: the model-graded evals for the affected cases,
+# one run each by default. They cost money (about $0.20-0.80 a case-run) and take minutes.
+#   PS_SKIP_EVALS=1 git commit ...   skip the evals for this commit
+#   PS_EVAL_RUNS=3 git commit ...    more runs per case
+#   git commit --no-verify           skip every check
 set -e
 python3 tools/sync_shared.py --check
 python3 -m unittest discover tests -q
+
+[ "${PS_SKIP_EVALS:-0}" = "1" ] && { echo "evals skipped (PS_SKIP_EVALS=1)"; exit 0; }
+
+cases=$(git diff --cached --name-only | python3 tools/hooks/eval_cases.py)
+[ -z "$cases" ] && exit 0
+
+if ! command -v claude >/dev/null 2>&1; then
+  echo "pre-commit: these changes need evals ($cases), but the claude CLI is not installed." >&2
+  echo "Install and sign in to Claude Code, or commit with PS_SKIP_EVALS=1." >&2
+  exit 1
+fi
+
+runs="${PS_EVAL_RUNS:-1}"
+echo "pre-commit: running evals for: $cases ($runs run(s) each)"
+for c in $cases; do
+  claude plugin eval . --scaffold --allow-tools Write Edit --judge-model sonnet --runs "$runs" --case "$c"
+done

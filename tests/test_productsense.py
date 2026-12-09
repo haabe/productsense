@@ -156,5 +156,25 @@ class SkillFrontmatter(unittest.TestCase):
             self.assertEqual(str(front["metadata"]["version"]), plugin["version"], skill_md)
 
 
+class PreCommitEvalSelection(unittest.TestCase):
+    def pick(self, *paths):
+        out = subprocess.run([sys.executable, str(ROOT / "tools/hooks/eval_cases.py")],
+                             input="\n".join(paths), capture_output=True, text=True, check=True)
+        return out.stdout.split()
+
+    def test_every_eval_case_is_known(self):
+        spec = importlib.util.spec_from_file_location("eval_cases_mod", ROOT / "tools/hooks/eval_cases.py")
+        on_disk = sorted(p.parent.name for p in (ROOT / "evals").glob("*/case.yaml"))
+        source = (ROOT / "tools/hooks/eval_cases.py").read_text(encoding="utf-8")
+        for case in on_disk:
+            self.assertIn(f'"{case}"', source)
+        self.assertIsNotNone(spec)
+
+    def test_docs_run_nothing_and_skills_run_their_cases(self):
+        self.assertEqual(self.pick("README.md", "CHANGELOG.md"), [])
+        self.assertEqual(self.pick("skills/read/SKILL.md"), ["read-quick"])
+        self.assertEqual(len(self.pick("shared/references/store.md")), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

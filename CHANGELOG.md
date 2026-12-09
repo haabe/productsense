@@ -4,7 +4,8 @@
 
 - CI: `.github/workflows/ci.yml` runs the sync check, the unit tests and strict plugin validation on
   every push and pull request. `.github/workflows/evals.yml` runs the model-graded evals when started
-  by hand. `tools/hooks/pre-commit` runs the sync check and unit tests before each commit.
+  by hand. `tools/hooks/pre-commit` runs the sync check and unit tests before each commit, and the
+  evals for the cases the staged changes can affect (`tools/hooks/eval_cases.py`).
 
 ## 0.1.3 (9 Dec 2026)
 

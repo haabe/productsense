@@ -73,8 +73,14 @@ Edit files in `shared/`, never the copies, then run `python3 tools/sync_shared.p
 
 Checks run in three places:
 
-- **Before each commit**, once you run `git config core.hooksPath tools/hooks` in your clone: the
-  sync check and the unit tests (`tools/hooks/pre-commit`).
+- **Before each commit**, once you run `git config core.hooksPath tools/hooks` in your clone
+  (`tools/hooks/pre-commit`): the sync check and the unit tests always; and, when the staged changes
+  can affect behaviour, the model-graded evals for the affected cases, one run each. A change to
+  `skills/sense` runs its four cases, `skills/read` runs `read-quick`, `skills/export` runs
+  `export-refused`, a change to `shared/`, `agents/`, `hooks/` or `plugin.json` runs all six, and a
+  change to one case's folder runs that case. Docs, tests and tools run none. This needs a signed-in
+  Claude Code and costs money; `PS_EVAL_RUNS=3` raises the runs, `PS_SKIP_EVALS=1` skips the evals
+  for one commit, and `git commit --no-verify` skips every check.
 - **On every push and pull request** (`.github/workflows/ci.yml`): the same two, plus
   `claude plugin validate --strict`.
 - **By hand** (`.github/workflows/evals.yml`, Actions tab, Run workflow): the model-graded evals,
