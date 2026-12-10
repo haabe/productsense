@@ -11,6 +11,7 @@
 set -e
 python3 tools/sync_shared.py --check
 python3 -m unittest discover tests -q
+python3 tools/check_version_bump.py
 
 [ "${PS_SKIP_EVALS:-0}" = "1" ] && { echo "evals skipped (PS_SKIP_EVALS=1)"; exit 0; }
 

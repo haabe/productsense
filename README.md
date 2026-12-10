@@ -8,7 +8,7 @@ neutral brief to whatever you use for discovery.
 It never generates ideas for you, never gives a numeric score, and never treats your own experience
 as outside evidence.
 
-Version 0.1.3 (Core tier). Changes are listed in [CHANGELOG.md](CHANGELOG.md). Design and rationale:
+Version 0.1.4 (Core tier). Changes are listed in [CHANGELOG.md](CHANGELOG.md). Design and rationale:
 the Productsense design doc.
 
 ## Install (Claude Code)
@@ -82,7 +82,10 @@ Checks run in three places:
   Claude Code and costs money; `PS_EVAL_RUNS=3` raises the runs, `PS_SKIP_EVALS=1` skips the evals
   for one commit, and `git commit --no-verify` skips every check.
 - **On every push and pull request** (`.github/workflows/ci.yml`): the same two, plus
-  `claude plugin validate --strict`.
+  `claude plugin validate --strict`. On `main`, CI tags each new version `v<version>`.
+- **Both places** also run `tools/check_version_bump.py`: if any shipped file changed since the
+  current version's tag, bump the version in `plugin.json`. Claude Code caches installed plugins per
+  version, so a change shipped under an old number never reaches anyone.
 - **By hand** (`.github/workflows/evals.yml`, Actions tab, Run workflow): the model-graded evals,
   all six or one case. They cost money, so they never run on push. Needs the repository secret
   `ANTHROPIC_API_KEY`; results are uploaded as the `eval-results` artifact.

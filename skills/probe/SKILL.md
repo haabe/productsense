@@ -3,7 +3,7 @@ name: probe
 description: Designs the smallest, cheapest test of a hunch's riskiest assumption, with consent wording, a dated kill criterion, a budget within affordable loss, and forecasts from the person and the agent. Use when the person runs /productsense:probe, asks how to test or validate a logged hunch or assumption cheaply, or after a read chooses probe. Also records what a probe observed when it is done.
 metadata:
   plugin: productsense
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Probe: the smallest honest test

@@ -4,7 +4,7 @@ description: Captures a product hunch in seconds and triages it in two minutes. 
 compatibility: Works in any Agent Skills host with file access; without file access it runs in chat-only mode and records nothing.
 metadata:
   plugin: productsense
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Sense: capture and triage

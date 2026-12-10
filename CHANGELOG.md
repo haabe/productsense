@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.4 (10 Dec 2026)
+
+- Ships the changes pushed after 0.1.3 without a version bump, which `/plugin update` therefore
+  never delivered: skill metadata versions, the `shape` note in the store schema, and the evals
+  README.
+- Releases are tagged `v<version>`. `tools/check_version_bump.py` fails the pre-commit hook and CI
+  when shipped files (`.claude-plugin`, `skills`, `agents`, `hooks`, `shared`, `evals`,
+  `AGENTS.md`) differ from the current version's tag, and CI tags each new version on `main`.
 
 - CI: `.github/workflows/ci.yml` runs the sync check, the unit tests and strict plugin validation on
   every push and pull request. `.github/workflows/evals.yml` runs the model-graded evals when started
